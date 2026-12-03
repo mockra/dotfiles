@@ -1,0 +1,40 @@
+# Scheduled GitHub notification cleanup.
+# Runner: ~/.copilot/config-repo/bin/notification-cleanup-cron
+# Panel: Herdr "Automations" (tab bar button or command palette).
+# Changes apply on the next check (every 5 minutes); no reinstall needed.
+
+enabled = true
+
+# Runs every interval_minutes from start until end on the listed days.
+timezone = "America/Los_Angeles"
+days = ["mon", "tue", "wed", "thu", "fri"]
+start = "08:30"
+end = "17:00"
+interval_minutes = 30
+
+# "act": approve low-risk PRs and open draft fix PRs.
+# "report": decide and record only; leave those notifications alone.
+pr_actions = "act"
+
+# Herdr toasts after a run: "all", "actions" (approvals, fix PRs, failures),
+# "failures", or "none".
+notify = "actions"
+
+# Notifications that reach mockra only through these teams are unsubscribed.
+teams = [
+  "github/noodles-reviewers",
+  "github/ghrtd-reviewers",
+  "github/collab-docs-reviewers",
+  "github/workstreams-reviewers",
+  "github/noodlesd-reviewers",
+]
+
+# Team-only open PR review requests from these teams get a review sub-agent.
+triage_teams = [
+  "github/noodles-reviewers",
+  "github/noodlesd-reviewers",
+  "github/workstreams-reviewers",
+]
+
+# Intermittent test failure issues matching this regex get a fix sub-agent.
+flaky_match = "artifact"
