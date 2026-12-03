@@ -1,0 +1,27 @@
+# Scheduled merge conflict fixes for mockra's open pull requests.
+# Runner: ~/.copilot/config-repo/bin/merge-conflicts-cron
+# Skill: ~/.copilot/skills/merge-conflicts
+# Panel: Herdr "Automations" (tab bar button or command palette).
+# Changes apply on the next check (every 5 minutes); no reinstall needed.
+
+enabled = true
+
+# Runs every interval_minutes from start until end on the listed days.
+timezone = "America/Los_Angeles"
+days = ["mon", "tue", "wed", "thu", "fri"]
+start = "08:30"
+end = "17:00"
+interval_minutes = 120
+
+# "act": merge the base branch in, resolve, and push (never force).
+# "report": describe the resolution only; push nothing.
+pr_actions = "act"
+
+# Herdr toasts after a run: "all", "actions" (resolved, blocked, failures),
+# "failures", or "none".
+notify = "actions"
+
+include_drafts = true
+
+# Pull requests in these repos are left alone, e.g. "github/github".
+exclude_repos = []
