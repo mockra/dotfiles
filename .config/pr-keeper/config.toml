@@ -1,0 +1,35 @@
+# Keeps mockra's open pull requests, plus ones added to the watchlist, review-ready.
+# Runner: ~/.copilot/config-repo/bin/pr-keeper-cron
+# Skill: ~/.copilot/skills/pr-keeper (keeper.py watch add|remove|list)
+# Panel: Herdr "Automations" (tab bar button or command palette).
+# Changes apply on the next check (every 5 minutes); no reinstall needed.
+
+enabled = true
+
+# Runs every interval_minutes from start until end on the listed days.
+timezone = "America/Los_Angeles"
+days = ["mon", "tue", "wed", "thu", "fri"]
+start = "08:30"
+end = "17:00"
+interval_minutes = 120
+
+# "act": merge, fix, push (never force), resolve handled threads, request Copilot review.
+# "report": describe what would change; push nothing.
+pr_actions = "act"
+
+# Herdr toasts after a run: "all", "actions" (updated, blocked, failures),
+# "failures", or "none".
+notify = "actions"
+
+author = "mockra"
+include_drafts = true
+
+# Request Copilot review on mockra's drafts once CI passes.
+request_ccr = true
+
+# Resolve human reviewers' threads after fixing them. When false, fixes are
+# pushed and the thread is left for the reviewer.
+resolve_human_threads = false
+
+# Pull requests in these repos are left alone, e.g. "github/github".
+exclude_repos = []
