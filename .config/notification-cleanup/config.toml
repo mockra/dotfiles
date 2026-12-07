@@ -36,5 +36,10 @@ triage_teams = [
   "github/workstreams-reviewers",
 ]
 
+# Requests for these teams are unsubscribed too when the PR also requests
+# crowded_min or more other teams from the same org.
+crowded_teams = ["github/pt-agentic-primitives-reviewers"]
+crowded_min = 6
+
 # Intermittent test failure issues matching this regex get a fix sub-agent.
 flaky_match = "artifact"
