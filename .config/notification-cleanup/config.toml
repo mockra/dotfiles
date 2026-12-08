@@ -12,11 +12,11 @@ start = "08:30"
 end = "17:00"
 interval_minutes = 30
 
-# "act": approve low-risk PRs and open draft fix PRs.
+# "act": approve low-risk PRs.
 # "report": decide and record only; leave those notifications alone.
 pr_actions = "act"
 
-# Herdr toasts after a run: "all", "actions" (approvals, fix PRs, failures),
+# Herdr toasts after a run: "all", "actions" (approvals, failures),
 # "failures", or "none".
 notify = "actions"
 
@@ -40,6 +40,3 @@ triage_teams = [
 # crowded_min or more other teams from the same org.
 crowded_teams = ["github/pt-agentic-primitives-reviewers"]
 crowded_min = 6
-
-# Intermittent test failure issues matching this regex get a fix sub-agent.
-flaky_match = "artifact"
