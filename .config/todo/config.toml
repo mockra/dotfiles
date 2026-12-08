@@ -48,6 +48,15 @@ require_green = true     # required checks (FedRAMP excluded) pass and no pendin
 "github/projects-reviewers" = { name = "projects-triage", id = "C0146G8JVGC" }
 "github/scribe-reviewers" = { name = "plan-track-issue-artifacts", id = "C0BDHC84FPT" }
 "github/pt-agentic-primitives-reviewers" = { name = "scribe-ops", id = "C09SWU0KV28" }
+"github/cloud-foundations" = { name = "cloud-foundations-support", id = "C0B3RBT5KMJ" }
+"github/database-infrastructure" = { name = "databases", id = "C0FHZDN13" }
+"github/issue-dependency-reviewers" = { name = "projects-triage", id = "C0146G8JVGC" }
+"github/issues-reviewers" = { name = "issues", id = "C5HHPC47J" }
+"github/observability-experience" = { name = "observability", id = "C9H0UJC2W" }
+"github/pull-requests-reviewers" = { name = "pull-requests", id = "CGK52DFEV" }
+"github/repos-platform-reviewers" = { name = "repos-platform", id = "C02LRDMJ30A" }
+"github/sae-reviewers" = { name = "perimeter-and-secrets", id = "C0A8F4QQP08" }
+"github/sub-issues-reviewers" = { name = "projects-triage", id = "C0146G8JVGC" }
 
 [producers.flags]
 # Stale flag cleanup (todo/producers/flags.py). Disabled: no authoritative enablement
