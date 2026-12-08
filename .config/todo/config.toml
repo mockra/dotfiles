@@ -1,0 +1,84 @@
+# todo inbox config. Read on every `todo` run; no reinstall needed.
+# CLI: ~/.copilot/config-repo/bin/todo   Contract: ~/.copilot/config-repo/todo/CONTRACT.md
+# launchd (com.mockra.todo) runs `todo tick` every 60s once `todo install` has been run.
+
+# Discovery producers only run inside work hours. A producer section can set
+# work_hours = false to run any time. Active rollouts are always followed.
+[work_hours]
+timezone = "America/Los_Angeles"
+days = ["mon", "tue", "wed", "thu", "fri"]
+start = "08:00"
+end = "18:00"
+
+[retention]
+# Done items that were marked seen are deleted after this many days.
+done_days = 14
+
+# Per-producer overrides. Producers not listed use their built-in defaults.
+# Common keys: enabled, interval_seconds, timeout_seconds, work_hours.
+# Producer-specific keys live in the same table.
+#
+# [producers.deploy]
+# interval_seconds = 60
+#
+# [producers.nudge]
+# interval_seconds = 900
+# wait_hours = 24
+#
+# [producers.flags]
+# enabled = false
+
+[producers.nudge]
+# Review nudges (todo/producers/nudge.py). Never posts to Slack.
+interval_seconds = 900
+wait_hours = 24          # nudge once a team request is older than this
+cooldown_hours = 24      # "Mark nudged" hides the item this long
+login = "mockra"
+slack_team = "T0CA8C346" # github.slack.com workspace
+slack_web = "https://github-grid.enterprise.slack.com"
+message = ":pikachu-wave: Could I get a review on {url} please? :man-bowing:"
+ignore_teams = []
+require_green = true     # required checks (FedRAMP excluded) pass and no pending Copilot review
+
+# Team (combinedSlug) -> Slack channel. Unknown teams get a "Set channel" action
+# (`todo act ID set-channel --arg channel=C...`), saved to ~/.local/state/todo/nudge-channels.json.
+[producers.nudge.channels]
+"github/perimeter-and-secrets-reviewers" = { name = "perimeter-and-secrets", id = "C0A8F4QQP08" }
+"github/graphql-platform" = { name = "graphql-platform", id = "C071RSX5GAK" }
+"github/projects-reviewers" = { name = "projects-triage", id = "C0146G8JVGC" }
+"github/scribe-reviewers" = { name = "plan-track-issue-artifacts", id = "C0BDHC84FPT" }
+"github/pt-agentic-primitives-reviewers" = { name = "scribe-ops", id = "C09SWU0KV28" }
+
+[producers.flags]
+# Stale flag cleanup (todo/producers/flags.py). Disabled: no authoritative enablement
+# source (feature-flags MCP not installed). Setting enabled = true accepts the Feature
+# Management lifecycle scan labels (state:stale, state:unused) as the source.
+enabled = false
+interval_seconds = 604800
+login = "mockra"
+teams = ["github/pt-agentic-primitives-reviewers", "github/scribe-reviewers", "github/plan-track-agentic", "github/noodles-reviewers"]
+findings = ["stale", "unused"]
+ff_repo = "github/github"
+code_repo = "github/github"
+code_folder = "~/github/github"
+herdr_space = ""         # Herdr space id for cleanup tabs; empty = the selected space
+agent_argv = ["copilot"]
+pr_grace_hours = 6       # no cleanup PR after this long -> back to Needs you
+
+[producers.deploy]
+# Ship lane (todo/producers/deploy.py + rollout.py). Queue/Merge now are human clicks only.
+interval_seconds = 60
+author = "mockra"
+repos = ["github/github", "github/github-ui", "github/scribe", "github/datadog-monitoring",
+         "github/planning-tracking", "github/notebooks"]
+hold_minutes = 60            # watch window after a production deploy before the health check
+deploy_timeout_hours = 6     # merged with no deploy signal this long -> failed:deploy_unknown
+# Per-repo overrides of the built-in deploy signals (deploy.REPO_DEFAULTS), e.g.:
+# [producers.deploy.repo_settings."github/github-ui"]
+# health = { sentry_projects = ["github-ui"], datadog_monitor_ids = [] }
+
+[producers.keeper]
+# pr-keeper blocked PRs and "Mark ready for review" drafts (todo/producers/keeper.py).
+interval_seconds = 300
+author = "mockra"
+stale_minutes = 180          # older prs.json -> partial sync, existing todos kept
