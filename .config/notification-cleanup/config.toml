@@ -36,6 +36,12 @@ triage_teams = [
   "github/workstreams-reviewers",
 ]
 
+# Like triage_teams, but small PRs may be low-to-medium risk. Larger PRs and
+# all other team-only notifications from these teams are unsubscribed.
+medium_risk_teams = ["github/chat-integrations-reviewers"]
+medium_risk_max_lines = 400
+medium_risk_max_files = 20
+
 # Requests for these teams are unsubscribed too when the PR also requests
 # crowded_min or more other teams from the same org.
 crowded_teams = ["github/pt-agentic-primitives-reviewers"]
