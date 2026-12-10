@@ -27,6 +27,7 @@ teams = [
   "github/collab-docs-reviewers",
   "github/workstreams-reviewers",
   "github/noodlesd-reviewers",
+  "github/notifications",
 ]
 
 # Team-only open PR review requests from these teams get a review sub-agent.
