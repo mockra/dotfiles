@@ -10,7 +10,7 @@ timezone = "America/Los_Angeles"
 days = ["mon", "tue", "wed", "thu", "fri"]
 start = "08:30"
 end = "17:00"
-interval_minutes = 5
+interval_minutes = 10
 
 # "act": approve low-risk PRs.
 # "report": decide and record only; leave those notifications alone.

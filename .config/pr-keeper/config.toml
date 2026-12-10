@@ -11,7 +11,7 @@ timezone = "America/Los_Angeles"
 days = ["mon", "tue", "wed", "thu", "fri"]
 start = "08:30"
 end = "17:00"
-interval_minutes = 120
+interval_minutes = 60
 
 # "act": sync branches, fix, push (never force), and resolve handled threads.
 # "report": describe what would change; push nothing.
