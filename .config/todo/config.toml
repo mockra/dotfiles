@@ -91,3 +91,23 @@ deploy_timeout_hours = 6     # merged with no deploy signal this long -> failed:
 interval_seconds = 300
 author = "mockra"
 stale_minutes = 180          # older prs.json -> partial sync, existing todos kept
+
+[producers.followup]
+# Issue follow-ups (todo/producers/followup.py): mockra's open onboarding and
+# review-request issues with no reply from anyone else for wait_days. Never posts.
+interval_seconds = 3600
+wait_days = 7
+cooldown_hours = 72      # "Mark nudged" hides the item this long
+login = "mockra"
+message = ":pikachu-wave: Could someone take a look at {url} please? :man-bowing:"
+match = "\\b(onboard|review)" # title or label, word start; mapped repos always count
+ignore_repos = ["github/workstream-*", "github/planning-tracking"]
+
+# Repo -> Slack channel. Unknown repos get a "Set channel" action, saved to
+# ~/.local/state/todo/followup-channels.json.
+[producers.followup.channels]
+"github/object-storage" = { name = "object-storage", id = "C029UD8D3E1" }
+"github/database-infrastructure" = { name = "databases", id = "C0FHZDN13" }
+"github/ghes" = { name = "ghes", id = "C02BJ3URF1S" }
+"github/platform-health-reviews" = { name = "platform-health", id = "C0ECHKJF7" }
+"github/security-reviews" = { name = "security-reviews", id = "CCV8ZKQN4" }
