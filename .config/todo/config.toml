@@ -95,7 +95,7 @@ stale_minutes = 180          # older prs.json -> partial sync, existing todos ke
 [producers.followup]
 # Issue follow-ups (todo/producers/followup.py): mockra's open onboarding and
 # review-request issues with no reply from anyone else for wait_days. Never posts.
-interval_seconds = 3600
+daily = true
 wait_days = 7
 cooldown_hours = 72      # "Mark nudged" hides the item this long
 login = "mockra"
