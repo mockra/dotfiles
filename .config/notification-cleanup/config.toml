@@ -1,7 +1,7 @@
 # Scheduled GitHub notification cleanup.
-# Runner: ~/.copilot/config-repo/bin/notification-cleanup-cron
+# Runner: com.mockra.todo (`todo automation run notification-cleanup`)
 # Panel: Herdr "Automations" (tab bar button or command palette).
-# Changes apply on the next check (every 5 minutes); no reinstall needed.
+# Changes apply on the next scheduler tick (every minute); no reinstall needed.
 
 enabled = true
 
