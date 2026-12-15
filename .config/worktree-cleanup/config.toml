@@ -1,0 +1,24 @@
+# Daily cleanup of finished git worktrees, locally and in running Codespaces.
+# Runner: com.mockra.todo (`todo automation run worktree-cleanup`)
+# Script: herdr-workflows todo/worktrees.py (no Copilot agent)
+# Panel: Herdr "Automations" (tab bar button or command palette).
+# Changes apply on the next scheduler tick (every minute); no reinstall needed.
+
+enabled = true
+
+# One run per listed day at start.
+timezone = "America/Los_Angeles"
+days = ["mon", "tue", "wed", "thu", "fri"]
+start = "12:00"
+end = "12:00"
+interval_minutes = 1440
+timeout_minutes = 60
+
+# Repos directly under these folders are checked. Worktrees count wherever they live.
+roots = ["~/github", "~/code"]
+
+# Also clean /workspaces in every Available Codespace (stopped ones are not started).
+codespaces = true
+
+# Worktrees used more recently than this are left alone.
+min_age_hours = 48
