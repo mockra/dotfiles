@@ -22,3 +22,7 @@ codespaces = true
 
 # Worktrees used more recently than this are left alone.
 min_age_hours = 48
+
+# Finished worktrees (PR merged or closed, or no PR) with uncommitted changes are
+# force-removed once idle this long. Younger ones are left alone.
+discard_after_days = 30
