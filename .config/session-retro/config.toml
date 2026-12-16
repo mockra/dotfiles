@@ -1,0 +1,18 @@
+# Weekly retro of your interactive Copilot sessions.
+# Runner: com.mockra.todo (`todo automation run session-retro`)
+# Script: herdr-workflows todo/retro.py, then a read-only Copilot agent.
+# Findings land in one Inbox item (session-retro:weekly) with a Start agent action.
+# Changes apply on the next scheduler tick (every minute); no reinstall needed.
+
+enabled = true
+
+timezone = "America/Los_Angeles"
+days = ["mon"]
+start = "09:00"
+end = "09:00"
+interval_minutes = 1440
+timeout_minutes = 45
+
+# How many days of sessions to read, and the most findings to propose.
+days_back = 7
+max_findings = 6
