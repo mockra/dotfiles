@@ -1,0 +1,4 @@
+# Nudge channels automation (herdr-workflows todo/automation_jobs.py).
+enabled = true
+interval_minutes = 60
+retry_days = 7
