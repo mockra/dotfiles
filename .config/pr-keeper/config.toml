@@ -23,9 +23,5 @@ notify = "actions"
 
 author = "mockra"
 
-# Resolve human reviewers' threads after fixing them. When false, fixes are
-# pushed and the thread is left for the reviewer.
-resolve_human_threads = false
-
 # Pull requests in these repos are left alone, e.g. "github/github".
 exclude_repos = []
