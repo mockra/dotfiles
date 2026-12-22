@@ -1,0 +1,15 @@
+# Hourly check of the other automations and Inbox producers.
+# Runner: com.mockra.todo (`todo automation run automation-health`)
+# Posts one Inbox item per problem with its fix command; items close once the problem clears.
+
+enabled = true
+
+timezone = "America/Los_Angeles"
+days = ["mon", "tue", "wed", "thu", "fri"]
+start = "08:15"
+end = "17:15"
+interval_minutes = 60
+
+# Consecutive failed runs, and scheduled slots missed while awake, before posting.
+failure_streak = 2
+missed_slots = 2

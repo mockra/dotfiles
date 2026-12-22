@@ -1,0 +1,12 @@
+# Watches Scribe's base-image vulnerability findings in github/vuln-mgmt.
+# Runner: com.mockra.todo (`todo automation run vuln-watch`)
+# When the newest gh-base-noble image fixes them, an agent opens a draft bump PR.
+# `todo automation run vuln-watch --dry-run` replays the last three closed summaries.
+
+enabled = true
+
+timezone = "America/Los_Angeles"
+days = ["mon", "tue", "wed", "thu", "fri"]
+start = "08:00"
+end = "17:00"
+interval_minutes = 180
