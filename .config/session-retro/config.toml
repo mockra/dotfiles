@@ -13,6 +13,6 @@ end = "09:00"
 interval_minutes = 1440
 timeout_minutes = 45
 
-# How many days of sessions to read, and the most findings to propose.
+# How many days of sessions to read, and how many findings to propose (one, with a replay check).
 days_back = 7
-max_findings = 6
+max_findings = 1
