@@ -44,13 +44,12 @@ require_green = true     # required checks (FedRAMP excluded) pass and no pendin
 channels_file = "~/.copilot/config-repo/skills/todo/nudge-channels.toml"
 
 [producers.flags]
-# Stale flag cleanup (todo/producers/flags.py). Disabled: no authoritative enablement
-# source (feature-flags MCP not installed). Setting enabled = true accepts the Feature
-# Management lifecycle scan labels (state:stale, state:unused) as the source.
-enabled = false
+# Stale flag cleanup (todo/producers/flags.py) for flags mockra created or introduced
+# ([FF] issue, merged PR, or blame). enabled = true accepts the Feature Management
+# lifecycle scan labels (state:stale, state:unused) as the enablement source.
+enabled = true
 interval_seconds = 604800
 login = "mockra"
-teams = ["github/pt-agentic-primitives-reviewers", "github/scribe-reviewers", "github/plan-track-agentic", "github/noodles-reviewers"]
 findings = ["stale", "unused"]
 ff_repo = "github/github"
 code_repo = "github/github"
