@@ -1,0 +1,34 @@
+# Weekday scout for quick draft PRs nobody is working on.
+# Runner: com.mockra.todo (`todo automation run draft-scout`)
+# Script: herdr-workflows todo/scout.py, then a read-only Copilot session with one
+# sub-agent per scout. Candidates land in the Inbox under "Draft PR ideas".
+# Changes apply on the next scheduler tick (every minute); no reinstall needed.
+
+enabled = true
+
+timezone = "America/Los_Angeles"
+days = ["mon", "tue", "wed", "thu", "fri"]
+start = "08:30"
+end = "08:30"
+interval_minutes = 1440
+timeout_minutes = 75
+
+# Most ideas per run, and most focus areas (derived from recent work, saved in areas.json).
+max_candidates = 5
+max_areas = 4
+
+# Days of sessions and of your PRs that decide the focus areas.
+lookback_days = 14
+pr_days = 30
+
+# One sub-agent each: sentry, monitors, feedback, pr-followups, slack.
+scouts = ["sentry", "monitors", "feedback", "pr-followups", "slack"]
+
+# Repos to always include as focus areas, e.g. ["github/scribe"].
+pin_repos = []
+
+# Herdr space where Implement opens its tab.
+space = "generic"
+
+# false: write results.json only, no Inbox items.
+inbox = true
