@@ -50,3 +50,8 @@ crowded_min = 6
 
 # Hold PR reviews until the latest commit or force push is this many minutes old.
 approve_min_commit_age_minutes = 10
+
+# Orgs where mockra is a direct reviewer. Open PRs (drafts too) that request mockra
+# directly get a low-to-medium risk review and are approved and marked done; schema
+# changes and migrations are declined and stay in the inbox. Closed issues are marked done.
+direct_review_orgs = ["SG-Carpet-and-more"]
